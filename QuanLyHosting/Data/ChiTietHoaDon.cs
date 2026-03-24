@@ -25,13 +25,24 @@ namespace QuanLyHosting.Data
     {
         public int ID { get; set; }
         public int HoaDonID { get; set; }
-        public int GoiHostingID { get; set; }
-        public int SoNam { get; set; } // BỎ chữ private ở đây đi ní nhé
-        public string TenGoi { get; set; }
-        public int TenMienID { get; set; }
-        public int SoLuong { get; set; } // Thống nhất tên SoLuong
-        public decimal DonGia { get; set; } // Dùng decimal cho tiền
-        public decimal ThanhTien => SoLuong * DonGia * (SoNam > 0 ? SoNam : 1);
+
+        public int? GoiHostingID { get; set; }
+        public int? TenMienID { get; set; }
+        public string TenGoiHosting { get; set; }
+        public string TenMien { get; set; }
+
+        public int SoLuong { get; set; }
+        public int SoNam { get; set; }
+        public decimal DonGia { get; set; }
+        public decimal ThanhTien
+        {
+            get
+            {
+                if (SoLuong > 0) return DonGia * SoLuong * SoNam ; // Hosting
+                if (SoNam > 0) return DonGia * SoNam;     // Tên miền
+                return 0;
+            }
+        }
 
     }
 }

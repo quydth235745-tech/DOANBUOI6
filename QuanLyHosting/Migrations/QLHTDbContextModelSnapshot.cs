@@ -71,6 +71,9 @@ namespace QuanLyHosting.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<int>("DichVuID")
+                        .HasColumnType("int");
+
                     b.Property<int>("KhachHangID")
                         .HasColumnType("int");
 
@@ -98,14 +101,16 @@ namespace QuanLyHosting.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ID"));
 
-                    b.Property<int>("BangThong")
-                        .HasColumnType("int");
+                    b.Property<string>("BangThong")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<decimal>("DonGia")
                         .HasColumnType("decimal(18,2)");
 
-                    b.Property<int>("DungLuong")
-                        .HasColumnType("int");
+                    b.Property<string>("DungLuong")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("HinhAnh")
                         .IsRequired()
@@ -119,6 +124,9 @@ namespace QuanLyHosting.Migrations
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<int>("NhaCungCapID")
+                        .HasColumnType("int");
+
+                    b.Property<int>("SoNam")
                         .HasColumnType("int");
 
                     b.Property<string>("TenGoi")
@@ -170,6 +178,10 @@ namespace QuanLyHosting.Migrations
                         .HasColumnType("int");
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ID"));
+
+                    b.Property<string>("DiaChi")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("DienThoai")
                         .IsRequired()
@@ -273,15 +285,19 @@ namespace QuanLyHosting.Migrations
                     b.Property<decimal>("DonGia")
                         .HasColumnType("decimal(18,2)");
 
-                    b.Property<string>("NhaCungCap")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                    b.Property<int>("NhaCungCapID")
+                        .HasColumnType("int");
+
+                    b.Property<int>("SoNam")
+                        .HasColumnType("int");
 
                     b.Property<string>("TenDuoi")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.HasKey("ID");
+
+                    b.HasIndex("NhaCungCapID");
 
                     b.ToTable("TenMien");
                 });
@@ -294,6 +310,9 @@ namespace QuanLyHosting.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ID"));
 
+                    b.Property<int?>("GoiHostingID")
+                        .HasColumnType("int");
+
                     b.Property<string>("IP_Server")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
@@ -301,11 +320,23 @@ namespace QuanLyHosting.Migrations
                     b.Property<int>("KhachHangID")
                         .HasColumnType("int");
 
+                    b.Property<DateTime?>("NgayDangKy")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime?>("NgayHetHan")
+                        .HasColumnType("datetime2");
+
                     b.Property<string>("TenMienCuaKhach")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<string>("TrangThai")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
                     b.HasKey("ID");
+
+                    b.HasIndex("GoiHostingID");
 
                     b.HasIndex("KhachHangID");
 
@@ -325,7 +356,7 @@ namespace QuanLyHosting.Migrations
                         .IsRequired();
 
                     b.HasOne("QuanLyHosting.Data.TenMien", "TenMien")
-                        .WithMany()
+                        .WithMany("ChiTietHoaDons")
                         .HasForeignKey("TenMienID");
 
                     b.Navigation("GoiHosting");
@@ -384,13 +415,30 @@ namespace QuanLyHosting.Migrations
                     b.Navigation("NhanVien");
                 });
 
+            modelBuilder.Entity("QuanLyHosting.Data.TenMien", b =>
+                {
+                    b.HasOne("QuanLyHosting.Data.NhaCungCap", "NhaCungCap")
+                        .WithMany()
+                        .HasForeignKey("NhaCungCapID")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("NhaCungCap");
+                });
+
             modelBuilder.Entity("QuanLyHosting.Data.Website", b =>
                 {
+                    b.HasOne("QuanLyHosting.Data.GoiHosting", "GoiHosting")
+                        .WithMany()
+                        .HasForeignKey("GoiHostingID");
+
                     b.HasOne("QuanLyHosting.Data.KhachHang", "KhachHang")
                         .WithMany()
                         .HasForeignKey("KhachHangID")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.Navigation("GoiHosting");
 
                     b.Navigation("KhachHang");
                 });
@@ -425,6 +473,11 @@ namespace QuanLyHosting.Migrations
             modelBuilder.Entity("QuanLyHosting.Data.NhanVien", b =>
                 {
                     b.Navigation("HoaDons");
+                });
+
+            modelBuilder.Entity("QuanLyHosting.Data.TenMien", b =>
+                {
+                    b.Navigation("ChiTietHoaDons");
                 });
 #pragma warning restore 612, 618
         }

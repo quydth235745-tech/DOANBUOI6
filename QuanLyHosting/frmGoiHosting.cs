@@ -21,14 +21,15 @@ namespace QuanLyHosting
         QLHTDbContext context = new QLHTDbContext(); // Khởi tạo biến ngữ cảnh CSDL
         bool xuLyThem = false; // Kiểm tra có nhấn vào nút Thêm hay không?
         int id; // Lấy mã sản phẩm (dùng cho Sửa và Xóa)
-        string imagesFolder = Application.StartupPath.Replace("bin\\Debug\\net5.0-windows", "Images");
+        string imagesFolder = Application.StartupPath.Replace("bin\\Debug\\net10.0-windows", "Images");
         private void BatTatChucNang(bool giaTri)
         {
             btnLuu.Enabled = giaTri;
             btnHuyBo.Enabled = giaTri;
             txtTenGoi.Enabled = giaTri;
-            numDungLuong.Enabled = giaTri;
+            txtDungLuong.Enabled = giaTri;
             numDonGia.Enabled = giaTri;
+            numSoNam.Value = 1;
             txtBangThong.Enabled = giaTri;
             btnThem.Enabled = !giaTri;
             btnSua.Enabled = !giaTri;
@@ -77,6 +78,7 @@ namespace QuanLyHosting
                 DungLuong = r.DungLuong,
                 BangThong = r.BangThong, // Đảm bảo trong GoiHosting.cs đã có property này
                 DonGia = (int)r.DonGia,
+                SoNam = r.SoNam,
                 HinhAnh = r.HinhAnh
             }).ToList();
 
@@ -96,11 +98,14 @@ namespace QuanLyHosting
             txtMoTa.DataBindings.Clear();
             txtMoTa.DataBindings.Add("Text", bindingSource, "MoTa", false, DataSourceUpdateMode.Never);
 
-            numDungLuong.DataBindings.Clear();
-            numDungLuong.DataBindings.Add("Value", bindingSource, "DungLuong", false, DataSourceUpdateMode.Never);
+            txtDungLuong.DataBindings.Clear();
+            txtDungLuong.DataBindings.Add("Text", bindingSource, "DungLuong", false, DataSourceUpdateMode.Never);
 
             numDonGia.DataBindings.Clear();
             numDonGia.DataBindings.Add("Value", bindingSource, "DonGia", false, DataSourceUpdateMode.Never);
+            
+            numSoNam.DataBindings.Clear();
+            numSoNam.DataBindings.Add("Value", bindingSource, "SoNam", false, DataSourceUpdateMode.Never);
 
             txtBangThong.DataBindings.Clear();
             txtBangThong.DataBindings.Add("Text", bindingSource, "BangThong", false, DataSourceUpdateMode.Never);
@@ -129,9 +134,10 @@ namespace QuanLyHosting
             txtTenGoi.Clear();
             txtMoTa.Clear();
             txtBangThong.Clear();
+            txtDungLuong.Clear();
             // Reset giá trị về mức thấp nhất
-            numDungLuong.Value = numDungLuong.Minimum;
             numDonGia.Value = numDonGia.Minimum;
+            numSoNam.Value = 1;
 
             txtTenGoi.Focus();
         }
@@ -143,9 +149,8 @@ namespace QuanLyHosting
             txtTenGoi.Clear();
             txtMoTa.Clear();
             txtBangThong.Clear();
-
+            txtDungLuong.Clear();   
             // Reset giá trị về mức thấp nhất
-            numDungLuong.Value = numDungLuong.Minimum;
             numDonGia.Value = numDonGia.Minimum;
 
             txtTenGoi.Focus();
@@ -184,9 +189,10 @@ namespace QuanLyHosting
                     GoiHosting h = new GoiHosting
                     {
                         TenGoi = txtTenGoi.Text,
-                        BangThong = int.TryParse(txtBangThong.Text, out int bangThong) ? bangThong : 0, // Chuyển đổi BangThong từ TextBox
-                        DungLuong = (int)numDungLuong.Value,
+                        BangThong = txtBangThong.Text,
+                        DungLuong = txtDungLuong.Text,
                         DonGia = numDonGia.Value,
+                        SoNam = (int)numSoNam.Value,
                         LoaiHostingID = (int)cboLoaiHosting.SelectedValue,
                         NhaCungCapID = (int)cboNhaCungCap.SelectedValue,
                         HinhAnh = "",
@@ -201,9 +207,10 @@ namespace QuanLyHosting
                     {
                         h.TenGoi = txtTenGoi.Text;
                         h.MoTa = txtMoTa.Text;
-                        h.BangThong = int.TryParse(txtBangThong.Text, out int bangThong) ? bangThong : 0; // Chuyển đổi BangThong từ TextBox
-                        h.DungLuong = (int)numDungLuong.Value;
+                        h.BangThong = txtBangThong.Text;
+                        h.DungLuong = txtDungLuong.Text;
                         h.DonGia = numDonGia.Value;
+                        h.SoNam = (int)numSoNam.Value;
                         h.HinhAnh = ""; // Cái này chưa có chức năng đổi ảnh nên cứ để trống tạm
                         h.MoTa = "";
                         // Cập nhật luôn cả 2 cái ID này khi sửa
@@ -288,6 +295,7 @@ namespace QuanLyHosting
                         table.Columns.Add("ID", typeof(int));
                         table.Columns.Add("Tên Gói", typeof(string));
                         table.Columns.Add("Dung Lượng (MB)", typeof(int));
+                        table.Columns.Add("Số Năm", typeof(int));
                         table.Columns.Add("Đơn Giá", typeof(decimal));
                         table.Columns.Add("Loại Hosting", typeof(string));
                         table.Columns.Add("Nhà Cung Cấp", typeof(string));
@@ -297,6 +305,7 @@ namespace QuanLyHosting
                             r.ID,
                             r.TenGoi,
                             r.DungLuong,
+                            r.SoNam,
                             r.DonGia,
                             TenLoai = r.LoaiHosting.TenLoai,
                             TenNCC = r.NhaCungCap.TenNhaCungCap
@@ -352,6 +361,10 @@ namespace QuanLyHosting
                                     int dungLuong = 0;
                                     if (!row.Cell(3).IsEmpty())
                                         int.TryParse(row.Cell(3).Value.ToString(), out dungLuong);
+                                    
+                                    int soNam = 1; // Mặc định là 1 nếu trống
+                                    if (!row.Cell(4).IsEmpty())
+                                        int.TryParse(row.Cell(4).Value.ToString(), out soNam);
 
                                     decimal donGia = 0;
                                     if (!row.Cell(4).IsEmpty())
@@ -374,7 +387,8 @@ namespace QuanLyHosting
                                             context.GoiHosting.Add(new GoiHosting
                                             {
                                                 TenGoi = tenGoi,
-                                                DungLuong = dungLuong,
+                                                DungLuong = dungLuong.ToString() + " MB", // Thêm đơn vị vào DungLuong
+                                                SoNam = soNam,
                                                 DonGia = donGia,
                                                 LoaiHostingID = loaiObj.ID,
                                                 NhaCungCapID = nccObj.ID,

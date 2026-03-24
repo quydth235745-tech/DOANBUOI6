@@ -13,10 +13,11 @@ namespace QuanLyHosting.Data
         [Key] public int ID { get; set; }
         [Required] public string TenGoi { get; set; }
         public decimal DonGia { get; set; }
-        public int DungLuong { get; set; }
-        public int BangThong { get; set; }
+        public string DungLuong { get; set; }
+        public string BangThong { get; set; }
         public string HinhAnh { get; set; } // Nút "Đổi ảnh" trang 11
         public string MoTa { get; set; }
+        public int SoNam { get; set; } // Thêm cột Số năm vào bảng Gói Hosting
         public int LoaiHostingID { get; set; }
         [ForeignKey("LoaiHostingID")]
         public virtual LoaiHosting LoaiHosting { get; set; }
@@ -36,10 +37,11 @@ namespace QuanLyHosting.Data
         public string TenLoai { get; set; } // Thêm
         public string TenGoi { get; set; }
         public int DonGia { get; set; }
-        public int DungLuong { get; set; }
-        public int BangThong { get; set; }
+        public string DungLuong { get; set; }
+        public string BangThong { get; set; }
         public string? HinhAnh { get; set; }
         public string? MoTa { get; set; }
+        public int SoNam { get; set; } // Thêm cột Số năm vào bảng Gói Hosting
 
     }
 }

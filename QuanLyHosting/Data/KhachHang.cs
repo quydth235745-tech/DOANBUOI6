@@ -14,6 +14,7 @@ namespace QuanLyHosting.Data
         [Required] public string HoVaTen { get; set; }
         public string DienThoai { get; set; }
         public string Email { get; set; }
+        public string DiaChi { get; set; }
         public virtual ICollection<HoaDon> HoaDons { get; set; }
         public virtual ICollection<GiaHanTaiKhoan> GiaHanTaiKhoans { get; set; }
     }

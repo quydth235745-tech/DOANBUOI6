@@ -16,9 +16,12 @@ namespace QuanLyHosting
             //Application.Run(new frmLoaiHosting());
             //Application.Run(new frmKhachHang());
             //Application.Run(new frmNhanCungCap());
-            Application.Run(new frmHoaDon());
+            //Application.Run(new frmHoaDon());
             //Application.Run(new frmGoiHosting());
-            
+            //Application.Run(new frmWebsite());
+            //Application.Run(new frmTenMien());
+            //Application.Run(new frmGiaHan());
+            Application.Run(new frmMain());
         }
     }
 }

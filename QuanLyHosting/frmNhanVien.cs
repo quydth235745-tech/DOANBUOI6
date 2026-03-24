@@ -171,6 +171,7 @@ namespace QuanLyHosting
                             nv.DienThoai = txtDienThoai.Text;
                             nv.DiaChi = txtDiaChi.Text;
                             nv.TenDangNhap = txtTenDangNhap.Text;
+                            nv.Email = txtEmail.Text;
 
                             // Mã hóa mật khẩu (Nhớ cài Nuget BCrypt.Net-Next)
                             nv.MatKhau = BCrypt.Net.BCrypt.HashPassword(txtMatKhau.Text);
@@ -191,6 +192,7 @@ namespace QuanLyHosting
                             nv.DienThoai = txtDienThoai.Text;
                             nv.DiaChi = txtDiaChi.Text;
                             nv.TenDangNhap = txtTenDangNhap.Text;
+                            nv.Email = txtEmail.Text;
                             nv.QuyenHan = (cboQuyenHan.SelectedIndex == 0) ? 1 : 0;
 
                             if (!string.IsNullOrEmpty(txtMatKhau.Text))
@@ -209,7 +211,9 @@ namespace QuanLyHosting
                 }
                 catch (Exception ex)
                 {
-                    MessageBox.Show("Lỗi: " + ex.Message);
+                    // Bắt nó ói ra cái lỗi cốt lõi bên trong
+                    string loiThucSu = ex.InnerException != null ? ex.InnerException.Message : ex.Message;
+                    MessageBox.Show("Lỗi: " + loiThucSu);
                 }
             }
         }
@@ -257,7 +261,7 @@ namespace QuanLyHosting
                 txtDiaChi.Focus();
                 return false;
             }
-            return true;
+            
             //Email
             if (!string.IsNullOrWhiteSpace(txtEmail.Text))
             {
@@ -269,6 +273,26 @@ namespace QuanLyHosting
                     return false;
                 }
             }
+            // Địa chỉ
+            if (string.IsNullOrWhiteSpace(txtDiaChi.Text))
+            {
+                MessageBox.Show("Vui lòng nhập địa chỉ", "Lỗi");
+                txtDiaChi.Focus();
+                return false;
+            }
+
+            // Email
+            if (!string.IsNullOrWhiteSpace(txtEmail.Text))
+            {
+                string emailPattern = @"^[^@\s]+@[^@\s]+\.[^@\s]+$";
+                if (!Regex.IsMatch(txtEmail.Text, emailPattern))
+                {
+                    MessageBox.Show("Email không hợp lệ. Vui lòng nhập đúng định dạng email.", "Lỗi");
+                    txtEmail.Focus();
+                    return false;
+                }
+            }
+            return true;
         }
 
         private void txtSDT_TextChanged(object sender, KeyPressEventArgs e)

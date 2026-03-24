@@ -24,6 +24,7 @@ namespace QuanLyHosting
         }
         private void LoadDataGridView()
         {
+            dataGridView.AutoGenerateColumns = false;
             // Lấy danh sách hóa đơn kèm tên Nhân viên và Khách hàng
             var ds = context.HoaDon.Select(r => new DanhSachHoaDon
             {
@@ -57,7 +58,9 @@ namespace QuanLyHosting
             using (frmHoaDon_ChiTiet chiTiet = new frmHoaDon_ChiTiet(id))
             {
                 chiTiet.ShowDialog();
+                LoadDataGridView();
             }
+
         }
 
         private void btnXoa_Click(object sender, EventArgs e)
@@ -205,7 +208,7 @@ namespace QuanLyHosting
             if (e.RowIndex >= 0)
             {
                 // Lấy ID từ cột "ID" của dòng đang chọn
-                id = Convert.ToInt32(dataGridView.Rows[e.RowIndex].Cells["ID"].Value);
+                id = Convert.ToInt32(dataGridView.Rows[e.RowIndex].Cells["STT"].Value);
             }
         }
     }

@@ -182,7 +182,8 @@
             // groupBox2
             // 
             groupBox2.Controls.Add(dataGridView);
-            groupBox2.Location = new Point(0, 211);
+            groupBox2.Dock = DockStyle.Top;
+            groupBox2.Location = new Point(0, 205);
             groupBox2.Name = "groupBox2";
             groupBox2.Size = new Size(1601, 672);
             groupBox2.TabIndex = 5;
@@ -226,10 +227,12 @@
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1601, 883);
-            Controls.Add(groupBox1);
             Controls.Add(groupBox2);
+            Controls.Add(groupBox1);
             Name = "frmNhanCungCap";
+            StartPosition = FormStartPosition.CenterScreen;
             Text = "Nhà Cung Cấp";
+            WindowState = FormWindowState.Maximized;
             Load += frmNhanCungCap_Load;
             groupBox1.ResumeLayout(false);
             groupBox1.PerformLayout();

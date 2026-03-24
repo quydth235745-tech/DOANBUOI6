@@ -13,6 +13,7 @@ namespace QuanLyHosting.Data
         [ForeignKey("KhachHangID")]
         public virtual KhachHang KhachHang { get; set; }
         public string DichVuGiaHan { get; set; } // Hosting hay Tên miền
+        public int DichVuID { get; set; }
         public DateTime NgayGiaHan { get; set; }
         public DateTime NgayHetHanMoi { get; set; }
         public decimal SoTien { get; set; }

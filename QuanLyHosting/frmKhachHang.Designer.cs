@@ -317,6 +317,7 @@
             Controls.Add(groupBox3);
             Name = "frmKhachHang";
             Text = "Khách hàng";
+            WindowState = FormWindowState.Maximized;
             Load += frmKhachHang_Load;
             groupBox1.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)dataGridView).EndInit();

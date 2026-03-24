@@ -48,7 +48,9 @@
             label3 = new Label();
             btnNhap = new Button();
             groupBox2 = new GroupBox();
-            numericUpDown2 = new NumericUpDown();
+            numSoNamGHT = new NumericUpDown();
+            label10 = new Label();
+            numDonGiaTM = new NumericUpDown();
             label9 = new Label();
             numSoNam = new NumericUpDown();
             label8 = new Label();
@@ -67,7 +69,8 @@
             groupBox1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)numSoLuong).BeginInit();
             groupBox2.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)numericUpDown2).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)numSoNamGHT).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)numDonGiaTM).BeginInit();
             ((System.ComponentModel.ISupportInitialize)numSoNam).BeginInit();
             ((System.ComponentModel.ISupportInitialize)dataGridView).BeginInit();
             SuspendLayout();
@@ -123,7 +126,7 @@
             // 
             btnXoa.Font = new Font("Times New Roman", 12F, FontStyle.Bold);
             btnXoa.ForeColor = Color.Red;
-            btnXoa.Location = new Point(1307, 111);
+            btnXoa.Location = new Point(1633, 110);
             btnXoa.Name = "btnXoa";
             btnXoa.Size = new Size(77, 58);
             btnXoa.TabIndex = 2;
@@ -134,7 +137,7 @@
             // btnXacNhanBan
             // 
             btnXacNhanBan.Font = new Font("Times New Roman", 12F, FontStyle.Bold);
-            btnXacNhanBan.Location = new Point(1128, 111);
+            btnXacNhanBan.Location = new Point(1454, 110);
             btnXacNhanBan.Name = "btnXacNhanBan";
             btnXacNhanBan.Size = new Size(147, 58);
             btnXacNhanBan.TabIndex = 35;
@@ -180,7 +183,7 @@
             groupBox1.Dock = DockStyle.Top;
             groupBox1.Location = new Point(0, 0);
             groupBox1.Name = "groupBox1";
-            groupBox1.Size = new Size(1443, 138);
+            groupBox1.Size = new Size(1924, 138);
             groupBox1.TabIndex = 23;
             groupBox1.TabStop = false;
             groupBox1.Text = "Thông tin hóa đơn";
@@ -191,7 +194,7 @@
             txtGhiChuHoaDon.Location = new Point(194, 92);
             txtGhiChuHoaDon.Multiline = true;
             txtGhiChuHoaDon.Name = "txtGhiChuHoaDon";
-            txtGhiChuHoaDon.Size = new Size(1218, 34);
+            txtGhiChuHoaDon.Size = new Size(1537, 34);
             txtGhiChuHoaDon.TabIndex = 26;
             // 
             // label2
@@ -207,7 +210,7 @@
             // cboNhanVien
             // 
             cboNhanVien.FormattingEnabled = true;
-            cboNhanVien.Location = new Point(194, 40);
+            cboNhanVien.Location = new Point(372, 36);
             cboNhanVien.Name = "cboNhanVien";
             cboNhanVien.Size = new Size(411, 28);
             cboNhanVien.TabIndex = 24;
@@ -216,7 +219,7 @@
             // 
             label1.AutoSize = true;
             label1.Font = new Font("Times New Roman", 12F);
-            label1.Location = new Point(30, 42);
+            label1.Location = new Point(208, 38);
             label1.Name = "label1";
             label1.Size = new Size(126, 22);
             label1.TabIndex = 23;
@@ -225,7 +228,7 @@
             // cboKhachHang
             // 
             cboKhachHang.FormattingEnabled = true;
-            cboKhachHang.Location = new Point(910, 42);
+            cboKhachHang.Location = new Point(1234, 32);
             cboKhachHang.Name = "cboKhachHang";
             cboKhachHang.Size = new Size(425, 28);
             cboKhachHang.TabIndex = 22;
@@ -234,7 +237,7 @@
             // 
             label6.AutoSize = true;
             label6.Font = new Font("Times New Roman", 12F);
-            label6.Location = new Point(751, 44);
+            label6.Location = new Point(1075, 34);
             label6.Name = "label6";
             label6.Size = new Size(140, 22);
             label6.TabIndex = 21;
@@ -272,7 +275,9 @@
             // 
             // groupBox2
             // 
-            groupBox2.Controls.Add(numericUpDown2);
+            groupBox2.Controls.Add(numSoNamGHT);
+            groupBox2.Controls.Add(label10);
+            groupBox2.Controls.Add(numDonGiaTM);
             groupBox2.Controls.Add(label9);
             groupBox2.Controls.Add(numSoNam);
             groupBox2.Controls.Add(label8);
@@ -289,19 +294,38 @@
             groupBox2.Dock = DockStyle.Top;
             groupBox2.Location = new Point(0, 138);
             groupBox2.Name = "groupBox2";
-            groupBox2.Size = new Size(1443, 235);
+            groupBox2.Size = new Size(1924, 235);
             groupBox2.TabIndex = 24;
             groupBox2.TabStop = false;
             groupBox2.Text = "Thông tin chi tiết hóa đơn";
             // 
-            // numericUpDown2
+            // numSoNamGHT
             // 
-            numericUpDown2.Location = new Point(547, 172);
-            numericUpDown2.Maximum = new decimal(new int[] { 1000, 0, 0, 0 });
-            numericUpDown2.Name = "numericUpDown2";
-            numericUpDown2.Size = new Size(214, 27);
-            numericUpDown2.TabIndex = 41;
-            numericUpDown2.ThousandsSeparator = true;
+            numSoNamGHT.Location = new Point(1203, 76);
+            numSoNamGHT.Maximum = new decimal(new int[] { 1000, 0, 0, 0 });
+            numSoNamGHT.Name = "numSoNamGHT";
+            numSoNamGHT.Size = new Size(214, 27);
+            numSoNamGHT.TabIndex = 43;
+            numSoNamGHT.ThousandsSeparator = true;
+            // 
+            // label10
+            // 
+            label10.AutoSize = true;
+            label10.Font = new Font("Times New Roman", 12F);
+            label10.Location = new Point(1201, 35);
+            label10.Name = "label10";
+            label10.Size = new Size(107, 22);
+            label10.TabIndex = 42;
+            label10.Text = "Số Năm (*):";
+            // 
+            // numDonGiaTM
+            // 
+            numDonGiaTM.Location = new Point(547, 172);
+            numDonGiaTM.Maximum = new decimal(new int[] { 1000000000, 0, 0, 0 });
+            numDonGiaTM.Name = "numDonGiaTM";
+            numDonGiaTM.Size = new Size(214, 27);
+            numDonGiaTM.TabIndex = 41;
+            numDonGiaTM.ThousandsSeparator = true;
             // 
             // label9
             // 
@@ -373,7 +397,7 @@
             dataGridView.Name = "dataGridView";
             dataGridView.RowHeadersVisible = false;
             dataGridView.RowHeadersWidth = 51;
-            dataGridView.Size = new Size(1443, 466);
+            dataGridView.Size = new Size(1924, 466);
             dataGridView.TabIndex = 25;
             // 
             // STT
@@ -436,7 +460,7 @@
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1443, 930);
+            ClientSize = new Size(1924, 930);
             Controls.Add(btnXuatExcel);
             Controls.Add(btnThoat);
             Controls.Add(btnInHoaDon);
@@ -446,7 +470,9 @@
             Controls.Add(groupBox2);
             Controls.Add(groupBox1);
             Name = "frmHoaDon_ChiTiet";
+            StartPosition = FormStartPosition.CenterScreen;
             Text = "Hóa Đơn Chi Tiết";
+            WindowState = FormWindowState.Maximized;
             Load += frmHoaDon_ChiTiet_Load;
             ((System.ComponentModel.ISupportInitialize)numDonGia).EndInit();
             groupBox1.ResumeLayout(false);
@@ -454,7 +480,8 @@
             ((System.ComponentModel.ISupportInitialize)numSoLuong).EndInit();
             groupBox2.ResumeLayout(false);
             groupBox2.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)numericUpDown2).EndInit();
+            ((System.ComponentModel.ISupportInitialize)numSoNamGHT).EndInit();
+            ((System.ComponentModel.ISupportInitialize)numDonGiaTM).EndInit();
             ((System.ComponentModel.ISupportInitialize)numSoNam).EndInit();
             ((System.ComponentModel.ISupportInitialize)dataGridView).EndInit();
             ResumeLayout(false);
@@ -486,10 +513,12 @@
         private Label label7;
         private Label label5;
         private DataGridView dataGridView;
-        private NumericUpDown numericUpDown2;
+        private NumericUpDown numDonGiaTM;
         private Label label9;
         private NumericUpDown numSoNam;
         private Label label8;
+        private NumericUpDown numSoNamGHT;
+        private Label label10;
         private DataGridViewTextBoxColumn STT;
         private DataGridViewTextBoxColumn TenGoi;
         private DataGridViewTextBoxColumn TenMien;
